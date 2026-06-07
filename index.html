@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ====== SEO ====== -->
-<title>Łączy Nas Ryba — Wyprawy i wycieczki wędkarskie | Przewodnik wędkarski</title>
-<meta name="description" content="Łączy nas ryba — wyprawy i wycieczki wędkarskie nad najlepsze łowiska. Spinning, sumy i drapieżniki. Tablica rekordów, cennik i rezerwacja telefoniczna: 797 566 755.">
-<meta name="keywords" content="łączy nas ryba, wyprawy wędkarskie, wycieczki wędkarskie, przewodnik wędkarski, wyjazdy na ryby, spinning, sumy, szczupak, boleń, połów drapieżników">
+<title>Łączy Nas Ryba — Wyprawy wędkarskie Szczecin | Odra, Jezioro Dąbie, Zalew Szczeciński</title>
+<meta name="description" content="Łączy nas ryba — wyprawy i wycieczki wędkarskie w Szczecinie: Odra, Jezioro Dąbie, Zalew Szczeciński. Spinning, sumy i drapieżniki. Rezerwacja telefoniczna: 797 566 755.">
+<meta name="keywords" content="łączy nas ryba, wyprawy wędkarskie Szczecin, wędkarstwo Szczecin, przewodnik wędkarski Szczecin, wycieczki wędkarskie, Odra, Jezioro Dąbie, Zalew Szczeciński, spinning, sumy, szczupak, boleń">
 <meta name="author" content="Łączy Nas Ryba">
 <meta name="theme-color" content="#0a1518">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Łączy Nas Ryba — Wyprawy wędkarskie">
-<meta property="og:description" content="Wyprawy i wycieczki wędkarskie nad najlepsze łowiska. Spróbuj i Ty! Zadzwoń: 797 566 755.">
+<meta property="og:title" content="Łączy Nas Ryba — Wyprawy wędkarskie w Szczecinie">
+<meta property="og:description" content="Wyprawy wędkarskie w Szczecinie — Odra, Dąbie, Zalew. Spróbuj i Ty! Zadzwoń: 797 566 755.">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -49,6 +49,13 @@
   @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .bubble{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.5), rgba(90,167,154,.15));box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;z-index:2;animation:rise linear infinite}
   @keyframes rise{to{transform:translateY(-100svh) translateX(20px);opacity:0}}
+
+  /* Szczecin skyline (Wały Chrobrego) */
+  .skyline{position:absolute;left:50%;bottom:42%;transform:translateX(-50%);width:min(940px,94%);height:160px;z-index:1;opacity:.95;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);filter:drop-shadow(0 -2px 26px rgba(240,185,76,.22))}
+  .skyline svg{width:100%;height:100%;display:block}
+  .sky-cap{position:absolute;left:26px;bottom:calc(42% - 24px);z-index:4;display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);opacity:.82;pointer-events:none}
+  .sky-cap svg{width:13px;height:13px}
+  @media(max-width:760px){.skyline{bottom:44%;height:118px}.sky-cap{display:none}}
 
   nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:26px 24px;max-width:1180px;margin:0 auto;width:100%}
   .brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:800;letter-spacing:.5px;font-size:1.05rem}
@@ -192,14 +199,43 @@
   @keyframes fabpulse{to{box-shadow:0 0 0 18px rgba(240,185,76,0)}}
   @media(max-width:640px){.fab span{display:none}.fab{padding:17px;right:16px;bottom:16px}}
 
-  /* stats strip */
-  .stats{background:var(--deep)}
-  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 24px}
+  /* location + stats */
+  .stats{background:var(--deep);position:relative;overflow:hidden}
+  .stats .wm{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:800;font-size:clamp(5rem,22vw,17rem);letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(240,185,76,.11);white-space:nowrap;pointer-events:none;z-index:0;line-height:1}
+  .stats .wrap{position:relative;z-index:1}
+  .locline{display:flex;align-items:center;justify-content:center;gap:11px;flex-wrap:wrap;padding:34px 0 6px;text-align:center;font-weight:600;color:var(--cream);font-size:clamp(1rem,2.6vw,1.25rem)}
+  .locline .pin{width:24px;height:24px;color:var(--gold);flex:none}
+  .locline b{font-family:var(--display);font-weight:800;color:var(--gold-soft)}
+  .locline .waters{color:var(--muted);font-weight:600}
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;margin-top:26px}
   .stat{text-align:center}
   .s-num{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1;background:linear-gradient(120deg,var(--gold-soft),var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
   .s-num span{font-size:.5em;margin-left:3px;-webkit-text-fill-color:var(--gold-soft)}
   .s-lbl{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:8px}
-  @media(max-width:640px){.stats-row{grid-template-columns:1fr;gap:26px}}
+  @media(max-width:640px){.stats-row{grid-template-columns:1fr;gap:26px}.locline .waters{width:100%}}
+
+  /* location map card */
+  .mapwrap{max-width:740px;margin:26px auto 0}
+  .mapcard{display:grid;grid-template-columns:1fr 1.15fr;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));text-decoration:none;transition:transform .3s,border-color .3s;box-shadow:0 24px 50px -28px rgba(0,0,0,.8)}
+  .mapcard:hover{transform:translateY(-5px);border-color:rgba(240,185,76,.45)}
+  .mapcanvas{position:relative;min-height:170px;overflow:hidden;background:linear-gradient(0deg,rgba(15,42,48,.95),rgba(10,21,24,.95)),repeating-linear-gradient(0deg,transparent 0 24px,rgba(90,167,154,.07) 24px 25px),repeating-linear-gradient(90deg,transparent 0 24px,rgba(90,167,154,.07) 24px 25px)}
+  .mapcanvas .river{position:absolute;inset:0;width:100%;height:100%}
+  .mappin{position:absolute;left:52%;top:48%;width:20px;height:20px;border-radius:50% 50% 50% 0;background:linear-gradient(145deg,var(--gold-soft),var(--gold-deep));transform:translate(-50%,-100%) rotate(-45deg);box-shadow:0 5px 12px rgba(0,0,0,.55);z-index:2}
+  .mappin::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--abyss);transform:translate(-50%,-50%)}
+  .mapring{position:absolute;left:52%;top:48%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 0 rgba(240,185,76,.55);animation:fabpulse 2.2s ease-out infinite;z-index:1}
+  .mapinfo{padding:26px 30px;display:flex;flex-direction:column;justify-content:center}
+  .mapinfo .mtag{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+  .mapinfo h3{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;margin-bottom:6px}
+  .mapinfo p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+  .mapinfo .mopen{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--gold-soft);font-size:.95rem}
+  .mapinfo .mopen svg{width:17px;height:17px}
+  @media(max-width:560px){.mapcard{grid-template-columns:1fr}.mapcanvas{min-height:150px}}
+
+  /* instagram hover + location pin */
+  .nav-ic.ig:hover{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border-color:transparent;color:#fff}
+  .soc.ig:hover{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border-color:transparent}
+  .f-socials a.ig:hover{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+  .eyebrow .pinm{width:15px;height:15px;color:var(--gold);flex:none}
 
   .reveal{opacity:0;transform:translateY(26px)}
   .show{animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
@@ -224,6 +260,53 @@
 <!-- ===== HERO ===== -->
 <header class="hero">
   <div class="sun"></div>
+
+  <!-- Szczecin skyline: Wały Chrobrego -->
+  <div class="skyline">
+    <svg viewBox="0 0 940 165" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#173a42"/>
+          <stop offset="1" stop-color="#070f12"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#bld)">
+        <rect x="90" y="124" width="760" height="41"/>
+        <rect x="70" y="115" width="800" height="11"/>
+        <rect x="412" y="142" width="116" height="5"/>
+        <rect x="398" y="149" width="144" height="5"/>
+        <rect x="384" y="156" width="172" height="6"/>
+        <rect x="92" y="100" width="22" height="24"/>
+        <rect x="826" y="100" width="22" height="24"/>
+        <rect x="230" y="66" width="130" height="6"/>
+        <rect x="235" y="70" width="120" height="48"/>
+        <rect x="580" y="66" width="130" height="6"/>
+        <rect x="585" y="70" width="120" height="48"/>
+        <rect x="150" y="86" width="46" height="34"/>
+        <path d="M150,86 A23 23 0 0 1 196,86 Z"/>
+        <circle cx="173" cy="60" r="3"/>
+        <rect x="744" y="86" width="46" height="34"/>
+        <path d="M744,86 A23 23 0 0 1 790,86 Z"/>
+        <circle cx="767" cy="60" r="3"/>
+        <rect x="345" y="42" width="250" height="6"/>
+        <rect x="355" y="46" width="230" height="72"/>
+        <rect x="448" y="18" width="44" height="28"/>
+        <path d="M446,18 L470,4 L494,18 Z"/>
+        <circle cx="470" cy="4" r="2"/>
+      </g>
+      <g fill="#f0b94c" opacity="0.5">
+        <rect x="372" y="58" width="6" height="9"/><rect x="396" y="58" width="6" height="9"/><rect x="420" y="58" width="6" height="9"/>
+        <rect x="514" y="58" width="6" height="9"/><rect x="538" y="58" width="6" height="9"/><rect x="562" y="58" width="6" height="9"/>
+        <rect x="372" y="84" width="6" height="9"/><rect x="396" y="84" width="6" height="9"/><rect x="538" y="84" width="6" height="9"/><rect x="562" y="84" width="6" height="9"/>
+        <rect x="252" y="84" width="6" height="9"/><rect x="276" y="84" width="6" height="9"/><rect x="300" y="84" width="6" height="9"/>
+        <rect x="606" y="84" width="6" height="9"/><rect x="630" y="84" width="6" height="9"/><rect x="654" y="84" width="6" height="9"/>
+      </g>
+    </svg>
+  </div>
+  <div class="sky-cap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+    Wały Chrobrego · Szczecin
+  </div>
   <div class="waves">
     <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <path class="w3" fill="rgba(90,167,154,.10)" d="M0,120 C240,60 480,160 720,120 C960,80 1200,160 1440,120 L1440,220 L0,220 Z M1440,120 C1680,60 1920,160 2160,120 C2400,80 2640,160 2880,120 L2880,220 L1440,220 Z"/>
@@ -244,12 +327,13 @@
       </nav>
       <a class="nav-ic tk" href="https://www.tiktok.com/@michaelcatfish" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 4 3.9 4.3v2.7c-1.5.1-2.8-.4-3.9-1.2v6.1c0 3.4-2.5 5.9-5.8 5.9-3.2 0-5.7-2.4-5.7-5.5 0-3.2 2.6-5.6 5.9-5.4v2.8c-.4-.1-.8-.2-1.2-.2-1.5 0-2.7 1.2-2.7 2.7 0 1.6 1.2 2.8 2.7 2.8 1.6 0 2.8-1.2 2.8-2.9V3h3Z"/></svg></a>
       <a class="nav-ic fb" href="https://www.facebook.com/profile.php?id=100004060357143" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
+      <a class="nav-ic ig" href="https://www.instagram.com/ta_wedkarska_przygoda" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
     </div>
   </nav>
   <div class="hero-inner">
-    <span class="eyebrow reveal show" style="animation-delay:.1s"><span class="dot"></span> Przewodnik wędkarski</span>
+    <span class="eyebrow reveal show" style="animation-delay:.1s"><svg class="pinm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg> Przewodnik wędkarski · Szczecin</span>
     <h1 class="reveal show" style="animation-delay:.2s">Łączy<br>nas <span class="l2">ryba</span></h1>
-    <p class="lede reveal show" style="animation-delay:.35s">Wyprawy i wycieczki wędkarskie nad najlepsze łowiska. Spinning, drapieżniki i prawdziwe sumy — od pierwszego brzasku aż po zachód słońca.</p>
+    <p class="lede reveal show" style="animation-delay:.35s">Wyprawy i wycieczki wędkarskie po wodach <b style="color:var(--cream);font-weight:700">Szczecina</b> — Odra, Jezioro Dąbie i Zalew Szczeciński. Spinning, drapieżniki i prawdziwe sumy, od brzasku po zachód słońca.</p>
     <a class="call-btn reveal show" style="animation-delay:.5s" href="tel:+48797566755" aria-label="Zadzwoń pod numer 797 566 755">
       <svg class="phone-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.7.6.6 0 1 .5 1 1V20c0 .6-.5 1-1 1C10.6 21 3 13.4 3 4c0-.6.5-1 1-1h3.5c.6 0 1 .5 1 1 0 1.3.2 2.5.6 3.7.1.4 0 .8-.3 1l-2.2 2.1Z"/></svg>
       797 566 755
@@ -258,12 +342,41 @@
   </div>
 </header>
 
-<!-- ===== STATS ===== -->
-<section class="stats">
-  <div class="wrap stats-row">
-    <div class="stat"><div class="s-num">218<span>cm</span></div><div class="s-lbl">Nasz rekordowy sum</div></div>
-    <div class="stat"><div class="s-num">PL · NO</div><div class="s-lbl">Łowiska w Polsce i Norwegii</div></div>
-    <div class="stat"><div class="s-num">100%</div><div class="s-lbl">Łódź i sprzęt w cenie</div></div>
+<!-- ===== LOCATION + STATS ===== -->
+<section class="stats" id="lokalizacja">
+  <span class="wm">SZCZECIN</span>
+  <div class="wrap">
+    <div class="locline">
+      <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      Łowimy w <b>Szczecinie</b> i okolicy
+    </div>
+
+    <div class="mapwrap">
+      <a class="mapcard" href="https://maps.app.goo.gl/nP6bpoDL6hFUwvpk9?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Otwórz lokalizację w Mapach Google">
+        <div class="mapcanvas">
+          <svg class="river" viewBox="0 0 200 170" preserveAspectRatio="none">
+            <path d="M-10,45 C45,75 60,15 110,65 C150,105 150,140 220,125" fill="none" stroke="rgba(90,167,154,.45)" stroke-width="11" stroke-linecap="round"/>
+            <path d="M-10,45 C45,75 60,15 110,65 C150,105 150,140 220,125" fill="none" stroke="rgba(130,205,195,.32)" stroke-width="3"/>
+          </svg>
+          <span class="mapring"></span>
+          <span class="mappin"></span>
+        </div>
+        <div class="mapinfo">
+          <span class="mtag">📍 Lokalizacja</span>
+          <h3>Szczecin</h3>
+          <p>Odra · Jezioro Dąbie · Zalew Szczeciński</p>
+          <span class="mopen">Otwórz w Mapach Google
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><div class="s-num">218<span>cm</span></div><div class="s-lbl">Nasz rekordowy sum</div></div>
+      <div class="stat"><div class="s-num">6<span>h</span></div><div class="s-lbl">Pełna wyprawa na wodzie</div></div>
+      <div class="stat"><div class="s-num">100<span>%</span></div><div class="s-lbl">Łódź i sprzęt w cenie</div></div>
+    </div>
   </div>
 </section>
 
@@ -299,7 +412,7 @@
         <span class="badge top">🥇 Rekord #1</span>
         <div class="t-meta">
           <div class="t-species">Sum</div>
-          <div class="t-sub">Polska · jezioro · holowanie z łodzi</div>
+          <div class="t-sub">Zalew Szczeciński · holowanie z łodzi</div>
           <div class="t-len"><span class="num countup" data-count="218">0</span><span class="unit">cm</span></div>
         </div>
       </article>
@@ -329,7 +442,7 @@
         <span class="badge">Rekord #4</span>
         <div class="t-meta">
           <div class="t-species">Boleń</div>
-          <div class="t-sub">Spinning · o świcie</div>
+          <div class="t-sub">Jezioro Dąbie · o świcie</div>
           <div class="t-len"><span class="num countup" data-count="78">0</span><span class="unit">cm</span></div>
         </div>
       </article>
@@ -418,6 +531,7 @@
     <div class="socials">
       <a class="soc tk" href="https://www.tiktok.com/@michaelcatfish" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 4 3.9 4.3v2.7c-1.5.1-2.8-.4-3.9-1.2v6.1c0 3.4-2.5 5.9-5.8 5.9-3.2 0-5.7-2.4-5.7-5.5 0-3.2 2.6-5.6 5.9-5.4v2.8c-.4-.1-.8-.2-1.2-.2-1.5 0-2.7 1.2-2.7 2.7 0 1.6 1.2 2.8 2.7 2.8 1.6 0 2.8-1.2 2.8-2.9V3h3Z"/></svg>Obserwuj na TikToku</a>
       <a class="soc fb" href="https://www.facebook.com/profile.php?id=100004060357143" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>Polub na Facebooku</a>
+      <a class="soc ig" href="https://www.instagram.com/ta_wedkarska_przygoda" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Obserwuj na Instagramie</a>
     </div>
   </div>
 </section>
@@ -428,9 +542,12 @@
     <div class="f-brand"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2 12c2.5-4 6-6 10-6 3 0 5 1.5 6.5 3l3.2-2.4c.4-.3 1 .1.8.6L21 12l1.5 4.2c.2.5-.4.9-.8.6L18.5 14.4C17 16.5 15 18 12 18 8 18 4.5 16 2 12Zm14-2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>Łączy Nas Ryba</div>
     <br>
     <a class="phone-link" href="tel:+48797566755">📞 797 566 755</a>
+    <br>
+    <a href="https://maps.app.goo.gl/nP6bpoDL6hFUwvpk9?g_st=ac" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem">📍 Szczecin — zobacz na mapie</a>
     <div class="f-socials">
       <a class="tk" href="https://www.tiktok.com/@michaelcatfish" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 4 3.9 4.3v2.7c-1.5.1-2.8-.4-3.9-1.2v6.1c0 3.4-2.5 5.9-5.8 5.9-3.2 0-5.7-2.4-5.7-5.5 0-3.2 2.6-5.6 5.9-5.4v2.8c-.4-.1-.8-.2-1.2-.2-1.5 0-2.7 1.2-2.7 2.7 0 1.6 1.2 2.8 2.7 2.8 1.6 0 2.8-1.2 2.8-2.9V3h3Z"/></svg></a>
       <a class="fb" href="https://www.facebook.com/profile.php?id=100004060357143" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
+      <a class="ig" href="https://www.instagram.com/ta_wedkarska_przygoda" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
     </div>
     <p class="copy">© <span id="yr"></span> Łączy Nas Ryba · Wyprawy i wycieczki wędkarskie</p>
   </div>
